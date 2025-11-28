@@ -1,0 +1,9 @@
+Row#	SQL_TEXT	FIRST_LOAD_TIME
+
+26	SELECT (select m_scustomer_no from usermailbox where m_smboxid=m_srcvr) m_scustomer_no, m_sid, m_srcvr, m_sdocname, m_skey, m_sservice, m_nsize, m_ssndr, m_drtime, m_dstime FROM send_stat where m_sdocname<>'BOKINF' and m_ssndr <> 'b2bint' and m_srcvr <> 'b2bint' and  m_drtime between '2001-03-22' and '2001-03-25'	2005-08-04/10:47:31
+27	SELECT (select m_scustomer_no from usermailbox where m_smboxid=m_ssndr) m_scustomer_no, m_sid, m_ssndr, m_sdocname, m_skey, m_sservice, m_nsize, m_screator, m_drtime, m_dstime FROM send_stat where m_ssndr <> 'b2bint' and m_srcvr <> 'b2bint' and m_drtime between '2001-03-22' and '2001-03-25' and m_sstatus <> 'RS' and m_sstatus <> 'ED' and m_sstatus <> 'IN' and m_sstatus <> 'SV'	2005-08-04/10:46:47
+28	SELECT u.m_scustomer_no, u.m_scompany, u.m_smboxid, u.m_sadmid, u.m_sceo, u.m_sbuscode, u.business_type, u.kind, u.m_saddr, u.m_saddr1, u.m_saddr2, b.m_stel,b.m_sfax, b.m_sname, b.m_semail, u.m_dregisttime, b.m_saddr m_saddr_b, b.m_szipcode, b.m_sou FROM usermailbox u, billing b where u.m_smboxid = b.m_smboxid and u.m_sactive = 'AP' and u.m_smboxid<>'b2bint'	2005-08-04/10:46:46
+
+
+
+select sql_text,first_load_time from v$sql where rownum < 100 order by first_load_time desc;

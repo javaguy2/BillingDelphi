@@ -1,0 +1,77 @@
+inherited fmMenuIn: TfmMenuIn
+  Left = 283
+  Top = 261
+  Caption = 'fmMenuIn'
+  ClientHeight = 187
+  ClientWidth = 528
+  OldCreateOrder = True
+  PixelsPerInch = 96
+  TextHeight = 16
+  inherited Panel1: TPanel
+    Width = 528
+    Height = 148
+    object Label1: TLabel
+      Left = 14
+      Top = 24
+      Width = 60
+      Height = 16
+      Caption = #47700#45684#54637#47785
+      FocusControl = DBEdit1
+    end
+    object Label2: TLabel
+      Left = 14
+      Top = 80
+      Width = 45
+      Height = 16
+      Caption = #47700#45684#47749
+      FocusControl = DBEdit2
+    end
+    object DBEdit1: TDBEdit
+      Left = 14
+      Top = 40
+      Width = 196
+      Height = 24
+      DataField = 'ITEMCODE'
+      DataSource = fmMenu.dsMenu
+      ImeName = #54620#44397#50612'('#54620#44544') (MS-IME98)'
+      TabOrder = 0
+      OnEnter = DBEdit1Enter
+      OnExit = DBEdit1Exit
+      OnKeyDown = FormKeyDown
+    end
+    object DBEdit2: TDBEdit
+      Left = 14
+      Top = 96
+      Width = 500
+      Height = 24
+      DataField = 'ITEMNAME'
+      DataSource = fmMenu.dsMenu
+      ImeName = #54620#44397#50612'('#54620#44544') (MS-IME98)'
+      TabOrder = 1
+      OnEnter = DBEdit1Enter
+      OnExit = DBEdit1Exit
+      OnKeyDown = FormKeyDown
+    end
+  end
+  inherited Panel2: TPanel
+    Top = 148
+    Width = 528
+    inherited ToolBar1: TToolBar
+      Left = 339
+    end
+  end
+  inherited acList: TActionList
+    Left = 344
+    Top = 128
+    inherited asSave: TAction
+      OnExecute = asSaveExecute
+    end
+    inherited acCancel: TAction
+      OnExecute = acCancelExecute
+    end
+  end
+  inherited imgBtn: TImageList
+    Left = 400
+    Top = 128
+  end
+end

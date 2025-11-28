@@ -1,0 +1,77 @@
+unit Cust;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, List, ImgList, ActnList, DB, DBTables, StdCtrls, ComCtrls,
+  ToolWin, ExtCtrls, Grids, DBGrids;
+
+type
+  TfmList1 = class(TfmList)
+    qyTp: TQuery;
+    qyTpPRJCODE: TStringField;
+    qyTpTPCODE: TStringField;
+    qyTpTPNAME: TStringField;
+    qyTpREG_NO: TStringField;
+    qyTpBOSS_NAME: TStringField;
+    qyTpTEL_NO: TStringField;
+    qyTpFAX_NO: TStringField;
+    qyTpADDRESS: TStringField;
+    qyTpUSER_PART: TStringField;
+    qyTpUSER_NAME: TStringField;
+    qyTpUSER_EMAIL: TStringField;
+    qyTpZIPCODE: TStringField;
+    qyTpRECV_ZIPCODE: TStringField;
+    qyTpRECV_ADDRESS: TStringField;
+    qyTpDEF_AMOUNT: TFloatField;
+    qyTpAS_AMOUNT: TFloatField;
+    qyTpGIRONO: TStringField;
+    qyTpUPTAE: TStringField;
+    qyTpJONGMOK: TStringField;
+    qyTpAMOUNT_KIND: TStringField;
+    procedure ToolButton4Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  fmList1: TfmList1;
+
+implementation
+
+{$R *.dfm}
+
+procedure TfmList1.ToolButton4Click(Sender: TObject);
+Var sSql,sCondi : String;
+begin
+  sSql := 'Select * from B2BTP';
+  sCondi := 'Where ';
+  Case cbFind.ItemIndex of
+    0 : begin
+      sCondi := sCondi + 'PRJCODE like '+Trim(edFind.Text)+'%';
+    end;
+    1 : begin
+      sCondi := sCondi + 'TPCODE like '+Trim(edFind.Text)+'%';
+    end;
+    2 : begin
+      sCondi := sCondi + 'TPNAME like '+Trim(edFind.Text)+'%';
+    end;
+    3 : begin
+      sCondi := sCondi + 'GIRONO like '+Trim(edFind.Text)+'%';
+    end;
+    else begin
+      sCondi := '';
+    end;
+  end;
+  With qyTp do
+  begin
+    close;
+    SQL.Text := sSql + sCondi;
+    Open;
+  end;
+end;
+
+end.
